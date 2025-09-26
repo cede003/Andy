@@ -15,7 +15,9 @@ def create_disease_comorbidities(comorbid_pairs, disease_pairs):
         for disease1 in category_to_diseases.get(cat1, []):
             for disease2 in category_to_diseases.get(cat2, []):
                 if disease1 != disease2:
-                    comorbidities.update([(disease1, disease2), (disease2, disease1)])
+                    # Use sorted tuple to ensure each pair appears only once
+                    pair = tuple(sorted([disease1, disease2]))
+                    comorbidities.add(pair)
     
     return list(comorbidities)
 
